@@ -12,14 +12,22 @@
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
         *{
             font-family: "Montserrat", sans-serif;
+            box-sizing: border-box;
         }
         header{
             position: fixed;
             top: 0;
+            z-index: 1000;
             background-image: linear-gradient(to right, rgb(108, 18, 108), rgba(0, 0, 0, 0.768));
             background-color: rgb(232, 92, 232);
             height: 60px;
             width: 100%;
+        }
+
+        .logo{
+            width: auto;
+            max-width: 45%;
+            object-fit: contain;
         }
 
         .fc{
@@ -33,15 +41,25 @@
             background-repeat: no-repeat;
             background-size: cover;
             margin-top: 60px;
-            padding: 30px;
+            padding: 40px 5%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 25px;
         }
-        /* .hero > div{
-            padding-top: 70px;
-            padding-bottom: 30px;
-        } */
 
-        .hero div p{
+        .hero-content h1 {
+            font-size: clamp(25px, 4vw, 48px);
+        }
+
+        .hero-content p {
+            font-size: clamp(13px, 1.5vw, 17px);
             color: rgb(153, 22, 153);
+        }
+
+        .search-box {
+            width: 30%;
+            margin-left: auto;
         }
 
         .collect{
@@ -49,9 +67,9 @@
         }
 
         .collection{
-            grid-template-columns: repeat(auto-fit, minmax(150px, max-content));
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
             justify-content: space-between;
-            gap: 40px;
+            gap: 20px;
             min-height: 150px;
             box-shadow: .1px .1px 2px .1px;
             background-color: rgb(212, 204, 220);
@@ -95,15 +113,112 @@
             font-weight: 700;
             text-align: center;
         }
+
+        .products p{
+            color: rgb(177, 34, 177);
+            font-weight: 700;
+        }
+
+        @media screen and (max-width: 900px) {
+
+            .nav-right {
+                gap: 15px !important;
+            }
+
+            .nav-links {
+                display: none !important;
+            }
+
+            .hero {
+                min-height: 35dvh;
+                padding: 35px 4%;
+            }
+
+            .search-box {
+                width: 50%;
+            }
+
+            .collection {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+        }
+
+        @media screen and (max-width: 500px) {
+
+            header {
+                height: 60px;
+            }
+
+            header nav {
+                width: 95% !important;
+            }
+
+            .logo {
+                height: 40px;
+            }
+
+            .nav-right {
+                gap: 10px !important;
+            }
+
+            .nav-links {
+                display: none !important;
+            }
+
+            .nav-right button {
+                font-size: 11px;
+                padding: 5px 10px;
+            }
+
+            .hero {
+                min-height: 40dvh;
+                padding: 25px 5%;
+                gap: 20px;
+            }
+
+            .hero-content {
+                width: 100%;
+            }
+
+            .hero-content h1 {
+                font-size: 26px;
+            }
+
+            .hero-content p {
+                font-size: 13px;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .collection {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+                padding: 10px !important;
+            }
+
+            .collection > div {
+                height: 120px;
+            }
+
+            .collection p {
+                font-size: 12px;
+            }
+
+        }
+
+
     </style>
 
 
 
     <header>
         <nav class="col-11 m-auto d-flex justify-content-between align-items-center mt-2">
-            <img src="./media/Glossy Mobile Crib Gadget Logo.png" height="50" alt="">
-            <div class="d-flex justify-content-between col-3 align-items-center">
-                <ul class="list-unstyled d-flex justify-content-between col-5 align-items-center mt-4">
+            <img src="./media/Glossy Mobile Crib Gadget Logo.png" height="50" alt="" class="logo">
+            <div class="nav-right d-flex justify-content-between col-3 align-items-center gap-4">
+                <ul class="list-unstyled d-flex justify-content-between col-5 align-items-center mb-0 gap-4 nav-links mt-4">
                     <li><a href="" class="text-decoration-none fc">About</a></li>
                     <li><a href="" class="text-decoration-none fc">Contact</a></li>
                 </ul>
@@ -124,18 +239,18 @@
 
     <section>
         <div class="hero mt-12">
-            <div class="col-10 m-auto fg-white">
+            <div class="hero-content col-12 col-md-10 col-lg-8 m-auto fg-white">
                 <h1 class="col-7 fw-bolder">Upgrade Your World With Smarter Gadgets at Mobie Crib</h1>
                 <p class="fw-bold">Discover the latest gadgets, and everyday gadgets essentials designed to keep you ahead.</p>
             </div>
-            <div class="col-2 ms-auto me-12">
+            <div class="col-2 ms-auto me-12 search-box">
                 <input type="text" class="form-control" placeholder="Search Product">
             </div> 
               
         </div>
  
-        <p class="fw-bold collect mt-3 col-8 m-auto">Our collections</p>
-        <div class="col-8 m-auto mt-4 border collection p-3 d-grid">
+        <p class="fw-bold collect mt-3 col-11 col-md-10 col-lg-8 m-auto">Our collections</p>
+        <div class="col-11 col-md-10 col-lg-8 m-auto mt-4 border collection p-3 d-grid">
 
             <div class="/card back1">
                 <p>Laptops</p>
@@ -151,8 +266,11 @@
             </div>
         </div>
 
-        <div class="col-8 m-auto mt-10">
+        <div class="col-11 col-md-10 col-lg-8 m-auto mt-4 products">
             <p>Our Products</p>
+            <div>
+
+            </div>
         </div>
 
     </section>

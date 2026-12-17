@@ -20,9 +20,49 @@
             background-size: cover;
         }
 
+        form{
+            width: 33.33%;
+            margin: auto;
+        }
+
         label{
             color: rgba(255, 255, 255, 0.63);
             font-weight: 600;
+        }
+
+        @media screen and (max-width: 900px) {
+            form {
+                width: 70%;
+                margin-top: 30px;
+            }
+        }
+
+        @media screen and (max-width: 500px) {
+
+            img{
+                margin-left: 23%;
+            }
+
+            form {
+                width: 92%;
+                padding: 20px;
+                margin-top: 30px;
+            }
+
+            form h3 {
+                font-size: 22px;
+            }
+
+            form + div {
+                width: 92%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            form + div .btn-outline {
+                display: block;
+                text-align: center;
+            }
         }
     </style>
 
@@ -30,7 +70,7 @@
         <img src="./media/Glossy Mobile Crib Gadget Logo.png" alt="" height="50"> 
     </div>
 
-    <form action="login.html" class="col-4 mt-6 m-auto border border-2 p-6 rounded-6 shadow-lg">
+    <form action="login.html" class="/col-4 mt-6 m-auto border border-2 p-6 rounded-6 shadow-lg">
         <h3 class="mb-3 fg-accent">Login</h3>
         <div class="mb-4">
             <label for="user_email">Email Address</label>
@@ -45,6 +85,7 @@
     <div class="text-center mt-5">
         <a href="">forgot password?</a>
         <p class="fg-white">Didn't have an account? <a href="./signup.html">Sign Up</a></p>
+        <a href="" class="btn-outline theme-accent">Continue with Google</a>
     </div>
     
 
