@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+</head>
+<body data-bs-theme="light">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+        *{
+        font-family: "Montserrat", sans-serif;
+        }
+        body{
+            background-image:linear-gradient(rgba(0, 0, 0, 0.474)), url("./media/1119637157340374190.jpeg");
+            background-size: cover;
+        }
+
+        .image{
+            object-fit: contain;
+            width: 100%;
+            margin-left: 100px;
+        }
+
+        label{
+            color: rgba(255, 255, 255, 0.567);
+            font-weight: 600;
+        }
+
+        .img-div{
+            display: flex;
+            align-items: center;
+        }
+    </style>
+
+
+
+
+    <div class="mt-12 ms-12">
+        <img src="./media/Glossy Mobile Crib Gadget Logo.png" alt="" height="50"> 
+    </div>
+    
+   
+    <form action="signup.html" class="col-5 mt-6 m-auto border border-2 p-8 rounded-6">
+        <div class="mb-6">
+            <h3 class="fg-accent">Create an Account</h3>
+            <p class="fs-xs fw-bold fg-accent">Join Mobile Crib for a better way to shop.</p>
+        </div>
+        
+        <div class="mb-4">
+            <label for="user_fullname" class="fg-accent">Full Name</label>
+            <input class="form-control" type="text" id="user_fullname" placeholder="Full Name">
+        </div>
+        <div class="mb-4">
+            <label for="user_email" class="fg-accent">Email Address</label>
+            <input class="form-control" type="email" id="user_email" placeholder="Email Address">
+        </div>
+        <div class="mb-4">
+            <label for="user-phone" class="fg-accent">Phone Number</label>
+            <input class="form-control" type="phone" id="user_phone" placeholder="Phone Number">
+        </div>
+        <div class="mb-4">
+            <label for="user_pass" class="fg-accent">Password</label>
+            <input class="form-control" type="password" id="user_pass" placeholder="Password">
+        </div>
+        <div class="mb-4">
+            <label for="user_pass2" class="fg-accent">Confirm Password</label>
+            <input class="form-control" type="password" id="user_pass2" placeholder="Confirm Password">
+        </div>
+
+        <button type="button" class="btn-solid theme-accent">Create Account</button>
+    </form>
+        
+
+   
+</body>
+</html>

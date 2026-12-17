@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>mobile crib</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  </head>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+    *{
+      font-family: "Montserrat", sans-serif;
+    }
+
+    body{
+      /* height: 100dvh; */
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.733)), url("media/landing\ bg.jpeg");
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+
+    .section{
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      justify-content: space-between;
+      margin-top: 50px;
+    }
+    .section2{
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 50px;
+      margin-top: 50px;
+      justify-content: space-between;
+    }
+
+    .image img{
+      width: 100%;
+      object-fit: cover;
+    }
+
+    a{
+      background-color: rgb(104, 4, 96);
+      color: white;
+    }
+
+    .pur{
+      color: purple;
+      
+    }
+
+    .note{
+      color: white;
+      background-image: linear-gradient(rgba(128, 0, 128, 0.44), rgba(0, 0, 0, 0.911));
+    }
+
+    footer{
+      margin-top: 60px;
+    }
+  </style>
+
+
+  <body data-bs-theme="light">
+      <header>
+        <nav class="d-flex justify-content-between col-11 align-items-center /border m-auto mt-5">
+          <div class="d-flex justify-content-between col-2">
+            <img src="./media/Glossy Mobile Crib Gadget Logo.png" alt="" height="50">
+          </div>
+          <div>
+            <a href="" class="btn-solid /theme-accent" type="button">Sign Up</a>
+            <a href="" class="btn-outline /theme-accent ms-5" type="button">Login</a>
+          </div>
+        </nav>
+      </header>
+      
+      <section>
+        <div class="col-10 /border m-auto d-grid section">
+          <div class="/border p-7">
+            <p class="fg-accent fs-xs fw-bold mb-8 pur">The Future of Gadget is Here</p>
+            <h1 class="col-10 mb-5 fg-white">Find the gadgets that moves you.</h1>
+            <p class="col-11 mb-8 fg-white">Shop the latest Smartphones, Laptops, audio devices and accessories</p>
+            <a href="" class="btn-solid /theme-accent" type="button">Start shopping</a>
+          </div>
+          <div class="/border p-7">
+            <p class="fg-accent fs-xs fw-bold pur">Featured collections</p>
+            <div class="image">
+              <img src="./media/Top-Rated Gadgets You Should Know About.jpeg" alt="" height="300">
+            </div>
+            
+          </div>
+        </div>
+
+        <div class="col-10 /border m-auto d-grid section2">
+          <div class="text-center rounded-6 /p-4 note /col-7">
+            <p class="fw-bolder">Trusted gadgets</p>
+            <p class="fs-xs fw-bold">carefully sellected products</p>
+          </div>
+          <div class="text-center rounded-6 /p-4 note /col-7">
+            <p class="fw-bolder">Secure shopping</p>
+            <p  class="fs-xs fw-bold">A smooth, safe checkout</p>
+          </div>
+          <div class="text-center rounded-6 /p-4 note /col-7">
+            <p class="fw-bolder">Help when you need it</p>
+            <p class="fs-xs fw-bold">support from our team</p>
+          </div>
+        </div>
+      </section>
+
+
+      <footer class="border-top pt-5">
+        <div class="col-10 m-auto d-flex align-items-end justify-content-between">
+          <p class="fs-xs fg-white">Mobile crib © 2026</p>
+          <p class="fs-xs fg-white">Shop smarter, live better</p>
+        </div>
+      </footer>
+
+
+      <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+  </body>
+</html>

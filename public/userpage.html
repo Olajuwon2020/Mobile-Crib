@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+</head>
+<body data-bs-theme="light">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+        *{
+            font-family: "Montserrat", sans-serif;
+        }
+        header{
+            position: fixed;
+            top: 0;
+            background-image: linear-gradient(to right, rgb(108, 18, 108), rgba(0, 0, 0, 0.768));
+            background-color: rgb(232, 92, 232);
+            height: 60px;
+            width: 100%;
+        }
+
+        .fc{
+            color: rgba(255, 255, 255, 0.675);
+        }
+
+        .hero{
+            width: 100%;
+            min-height: 40dvh;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.784)), url("./media/landing\ bg2.jpeg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            margin-top: 60px;
+            padding: 30px;
+        }
+        /* .hero > div{
+            padding-top: 70px;
+            padding-bottom: 30px;
+        } */
+
+        .hero div p{
+            color: rgb(153, 22, 153);
+        }
+
+        .collect{
+            color: rgb(153, 22, 153);
+        }
+
+        .collection{
+            grid-template-columns: repeat(auto-fit, minmax(150px, max-content));
+            justify-content: space-between;
+            gap: 40px;
+            min-height: 150px;
+            box-shadow: .1px .1px 2px .1px;
+            background-color: rgb(212, 204, 220);
+        }
+
+        .back1{
+            background-image: url('https://i.pinimg.com/1200x/8a/08/28/8a08286d0319eb6c49a8de0e58c37fd0.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 150px;
+            border-radius: 6px;
+        }
+        .back2{
+            background-image: url('https://i.pinimg.com/1200x/b9/9f/38/b99f387684e6cb4cfa1d91c88ede0a38.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 150px;
+            border-radius: 6px;
+        }
+        .back3{
+            background-image: url('https://i.pinimg.com/736x/a3/cc/2f/a3cc2fab92deaa4e501ee358522d7324.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 150px;
+            border-radius: 6px;
+        }
+        .back4{
+            background-image: url('https://i.pinimg.com/736x/7f/f8/4e/7ff84e4172c659c78650f281f7ea002b.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 150px;
+            border-radius: 6px;
+        }
+
+        .collection p{
+            color: brown;
+            font-weight: 700;
+            text-align: center;
+        }
+    </style>
+
+
+
+    <header>
+        <nav class="col-11 m-auto d-flex justify-content-between align-items-center mt-2">
+            <img src="./media/Glossy Mobile Crib Gadget Logo.png" height="50" alt="">
+            <div class="d-flex justify-content-between col-3 align-items-center">
+                <ul class="list-unstyled d-flex justify-content-between col-5 align-items-center mt-4">
+                    <li><a href="" class="text-decoration-none fc">About</a></li>
+                    <li><a href="" class="text-decoration-none fc">Contact</a></li>
+                </ul>
+                <a href="" data-bs-toggle="drawer" data-bs-target="#drawerExample" aria-controls="drawerExample"><i class="bi bi-cart-check fs-xl fg-warning fw-bolder"></i></a>
+                <dialog class="drawer drawer-end" id="drawerExample" aria-labelledby="drawerExampleLabel">
+                    <div class="drawer-header">
+                        <h5 class="drawer-title" id="drawerExampleLabel">Cart</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+                    </div>
+                    <div class="drawer-body">
+                        
+                    </div>
+                </dialog>
+                <button class="btn-outline theme-danger fg-white rounded-pill">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <section>
+        <div class="hero mt-12">
+            <div class="col-10 m-auto fg-white">
+                <h1 class="col-7 fw-bolder">Upgrade Your World With Smarter Gadgets at Mobie Crib</h1>
+                <p class="fw-bold">Discover the latest gadgets, and everyday gadgets essentials designed to keep you ahead.</p>
+            </div>
+            <div class="col-2 ms-auto me-12">
+                <input type="text" class="form-control" placeholder="Search Product">
+            </div> 
+              
+        </div>
+ 
+        <p class="fw-bold collect mt-3 col-8 m-auto">Our collections</p>
+        <div class="col-8 m-auto mt-4 border collection p-3 d-grid">
+
+            <div class="/card back1">
+                <p>Laptops</p>
+            </div>
+            <div class="/card back2">
+                <p>Phones</p>
+            </div>
+            <div class="/card back3">
+                <p>Headsets</p>
+            </div>
+            <div class="/card back4">
+                <p>Earpods</p>
+            </div>
+        </div>
+
+        <div class="col-8 m-auto mt-10">
+            <p>Our Products</p>
+        </div>
+
+    </section>
+
+
+
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+</body>
+</html>
