@@ -81,12 +81,14 @@
             <p class="fs-xs fw-bold fg-accent">Join Mobile Crib for a better way to shop.</p>
         </div>
         
+        <p id="alertScreen"></p>
+
         <div class="mb-4">
             <label for="user_fullname" class="fg-accent">Full Name</label>
             <input class="form-control" type="text" id="user_fullname" placeholder="Full Name">
         </div>
         <div class="mb-4">
-            <label for="user_email" class="fg-accent">Email Address</label>
+            <label for="user_email" class="fg-accent" required >Email Address</label>
             <input class="form-control" type="email" id="user_email" placeholder="Email Address">
         </div>
         <div class="mb-4">
@@ -94,18 +96,57 @@
             <input class="form-control" type="phone" id="user_phone" placeholder="Phone Number">
         </div>
         <div class="mb-4">
-            <label for="user_pass" class="fg-accent">Password</label>
+            <label for="user_pass" class="fg-accent" required>Password</label>
             <input class="form-control" type="password" id="user_pass" placeholder="Password">
         </div>
         <div class="mb-4">
-            <label for="user_pass2" class="fg-accent">Confirm Password</label>
+            <label for="user_pass2" class="fg-accent" required>Confirm Password</label>
             <input class="form-control" type="password" id="user_pass2" placeholder="Confirm Password">
         </div>
 
-        <button type="button" class="btn-solid theme-accent">Create Account</button>
+        <button type="button" class="btn-solid theme-accent" id="signupBtn">Create Account</button>
     </form>
         
+    <script type="module">
+        import { auth } from "./config.js"
+        import { createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+        import { validateSignup } from "./validation.js";
 
+        signupBtn.addEventListener("click", () => {
+            alertScreen.innerHTML = ""
+
+
+            let email = user_email.value.trim()
+            let pass = user_pass.value
+            let pass2 = user_pass2.value
+            let fullname = user_fullname.value.trim()
+            let phonenumber = user_phone.value.trim()
+
+            let isValid = validateSignup(
+                { email, password: pass, confirmPassword: pass2, fullname, phonenumber },
+                alertScreen
+            );
+
+            if (isValid) {
+                createUserWithEmailAndPassword(auth, email, pass)
+                .then(() => {
+                    alertScreen.innerHTML = "Account created successfully!";
+                    alertScreen.style.color = "white";
+                    window.location.href = "login.html";
+                })
+                .catch((error) => {
+                    alertScreen.style.color = "white";
+                    const errorCode = error.code;
+                    const errorMessage = error.message;
+                    alertScreen.innerHTML = errorMessage
+                });
+            }
+
+                    
+        })
+
+            
+    </script>
    
 </body>
 </html>
