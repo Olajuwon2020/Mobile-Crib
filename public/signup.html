@@ -92,7 +92,7 @@
             <input class="form-control" type="email" id="user_email" placeholder="Email Address">
         </div>
         <div class="mb-4">
-            <label for="user-phone" class="fg-accent">Phone Number</label>
+            <label for="user_phone" class="fg-accent">Phone Number</label>
             <input class="form-control" type="phone" id="user_phone" placeholder="Phone Number">
         </div>
         <div class="mb-4">
@@ -108,8 +108,9 @@
     </form>
         
     <script type="module">
-        import { auth } from "./config.js"
+        import { auth, database } from "./config.js"
         import { createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+        import { ref, set } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
         import { validateSignup } from "./validation.js";
 
         signupBtn.addEventListener("click", () => {
@@ -127,19 +128,36 @@
                 alertScreen
             );
 
-            if (isValid) {
+           if (isValid) {
                 createUserWithEmailAndPassword(auth, email, pass)
+
+                .then((userCredential) => {
+
+                    const user = userCredential.user;
+                    const user_obj = {
+                        uid: user.uid,
+                        fullname: fullname,
+                        email: email,
+                        phonenumber: phonenumber,
+                        is_admin: false,
+                        createdAt: Date.now()
+                    };
+
+                    const user_ref = ref(database, "users/" + user.uid);
+                    return set(user_ref, user_obj);
+                })
+
                 .then(() => {
                     alertScreen.innerHTML = "Account created successfully!";
-                    alertScreen.style.color = "white";
                     window.location.href = "login.html";
                 })
+
                 .catch((error) => {
-                    alertScreen.style.color = "white";
                     const errorCode = error.code;
                     const errorMessage = error.message;
                     alertScreen.innerHTML = errorMessage
                 });
+
             }
 
                     
