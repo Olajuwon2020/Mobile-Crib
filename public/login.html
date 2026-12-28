@@ -72,15 +72,16 @@
 
     <form action="login.html" class="/col-4 mt-6 m-auto border border-2 p-6 rounded-6 shadow-lg">
         <h3 class="mb-3 fg-accent">Login</h3>
+        <p id="alertScreen"></p>
         <div class="mb-4">
-            <label for="user_email">Email Address</label>
-            <input class="form-control" type="email" placeholder="Email Address" id="user_email">
+            <label for="login_email">Email Address</label>
+            <input class="form-control" type="email" placeholder="Email Address" id="login_email">
         </div>
         <div class="mb-4">
-            <label for="user_pass">Password</label>
-            <input class="form-control" type="password" placeholder="Password" id="user_pass">
+            <label for="login_pass">Password</label>
+            <input class="form-control" type="password" placeholder="Password" id="login_pass">
         </div>
-        <a href="" class="btn-solid theme-accent">Login</a>
+        <a href="" class="btn-solid theme-accent" id="loginBtn">Login</a>
     </form>
     <div class="text-center mt-5">
         <a href="">forgot password?</a>
@@ -90,7 +91,45 @@
     
 
 
+    <script type="module">
+        import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+        import { auth } from "./config.js"
+        import { validateLogin } from "./validation.js"
 
+        loginBtn.addEventListener("click", (event) => {
+            event.preventDefault();
+            alertScreen.innerHTML = "";
+
+            let email = login_email.value.trim();
+            let pass = login_pass.value;
+
+            if (validateLogin({ email, password: pass }, alertScreen)) {
+                signInWithEmailAndPassword(auth, email, pass)
+
+                .then((userCredential) => {
+
+                    const user = userCredential.user;
+
+                    alertScreen.style.color = "white";
+                    alertScreen.innerHTML = "Login successful!";
+
+                    setTimeout(() => {
+                        window.location.href = "index.html";
+                    }, 2000);
+
+                })
+
+                .catch((error) => {
+                    alertScreen.style.color = "red";
+                    alertScreen.textContent = error.message;
+
+                });
+            }
+
+        });
+
+        
+    </script>
 
 
 </body>
