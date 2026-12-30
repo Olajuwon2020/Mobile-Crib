@@ -65,131 +65,144 @@
       margin-top: 60px;
     }
 
+    #shoppingBtn{
+      display: none;
+    }
+
+    #welcome{
+      display: none;
+      color: rgb(234, 191, 246);
+    }
+
+    #username{
+      color: rgb(234, 191, 246);
+    }
+
 
     @media screen and (max-width: 900px) {
 
       nav {
-          width: 90% !important;
+        width: 90% !important;
       }
 
       nav img {
-          height: 42px;
+        height: 42px;
       }
 
       nav a {
-          margin-left: 10px !important;
+        margin-left: 10px !important;
       }
 
       .section {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 25px;
-          margin-top: 40px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+        margin-top: 40px;
       }
 
       .section > div {
-          padding: 15px;
+        padding: 15px;
       }
 
       .section h1 {
-          width: 100%;
-          font-size: 30px;
+        width: 100%;
+        font-size: 30px;
       }
 
       .section > div > p {
-          width: 100%;
+        width: 100%;
       }
 
       .section2 {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 20px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
       }
 
       .image img {
-          height: 250px;
+        height: 250px;
       }
 
       footer {
-          margin-top: 40px;
+        margin-top: 40px;
       }
     }
 
    @media screen and (max-width: 500px) {
-        nav {
-          width: 92% !important;
-          margin-top: 20px !important;
-        }
+      nav {
+        width: 92% !important;
+        margin-top: 20px !important;
+      }
 
-        nav img {
-          height: 40px;
-          min-width: 50%;
-        }
+      nav img {
+        height: 40px;
+        min-width: 50%;
+      }
 
-        nav a {
-          font-size: 11px;
-          padding: 7px 10px !important;
-          margin-left: 5px !important;
-        }
+      nav a {
+        font-size: 11px;
+        padding: 7px 10px !important;
+        margin-left: 5px !important;
+      }
 
-        .section {
-          grid-template-columns: 1fr;
-          width: 90% !important;
-          gap: 25px;
-          margin-top: 40px;
-        }
+      .section {
+        grid-template-columns: 1fr;
+        width: 90% !important;
+        gap: 25px;
+        margin-top: 40px;
+      }
 
-        .section > div {
-          padding: 5px;
-        }
+      .section > div {
+        padding: 5px;
+      }
 
-        .section h1 {
-          width: 100%;
-          font-size: 29px;
-          margin-bottom: 20px;
-        }
+      .section h1 {
+        width: 100%;
+        font-size: 29px;
+        margin-bottom: 20px;
+      }
 
-        .section > div > p {
-          width: 100%;
-          font-size: 13px;
-        }
+      .section > div > p {
+        width: 100%;
+        font-size: 13px;
+      }
 
-        .section > div > a {
-          display: inline-block;
-          font-size: 13px;
-          padding: 10px 15px !important;
-        }
+      .section > div > a {
+        display: inline-block;
+        font-size: 13px;
+        padding: 10px 15px !important;
+      }
 
-        .image img {
-          height: 230px;
-        }
+      .image img {
+        height: 230px;
+      }
 
-        .section2 {
-          grid-template-columns: 1fr;
-          width: 90% !important;
-          gap: 15px;
-          margin-top: 30px;
-        }
+      .section2 {
+        grid-template-columns: 1fr;
+        width: 90% !important;
+        gap: 15px;
+        margin-top: 30px;
+      }
 
-        .section2 > div {
-          padding: 15px !important;
-        }
+      .section2 > div {
+        padding: 15px !important;
+      }
 
-        footer {
-          margin-top: 40px;
-          padding-top: 20px !important;
-        }
+      footer {
+        margin-top: 40px;
+        padding-top: 20px !important;
+      }
 
-        footer > div {
-          width: 90% !important;
-          flex-direction: column;
-          align-items: center !important;
-          text-align: center;
-          gap: 5px;
-        }
+      footer > div {
+        width: 90% !important;
+        flex-direction: column;
+        align-items: center !important;
+        text-align: center;
+        gap: 5px;
+      }
 
-        footer p {
-          margin-bottom: 5px;
-          font-size: 10px;
-        }
+      footer p {
+        margin-bottom: 5px;
+        font-size: 10px;
+      }
 
     }
 
@@ -202,7 +215,7 @@
           <div class="d-flex justify-content-between col-2">
             <img src="./media/Glossy Mobile Crib Gadget Logo.png" alt="" height="50">
           </div>
-          <div>
+          <div id="authBtn">
             <a href="./signup.html" class="btn-solid /theme-accent" type="button">Sign Up</a>
             <a href="./login.html" class="btn-outline /theme-accent ms-5" type="button">Login</a>
           </div>
@@ -210,12 +223,13 @@
       </header>
       
       <section>
+        <h2 class="col-10 m-auto mt-5" id="welcome">Welcome, <span id="username"></span></h2>
         <div class="col-10 /border m-auto d-grid section">
           <div class="/border p-7">
             <p class="fg-accent fs-xs fw-bold mb-8 pur">The Future of Gadget is Here</p>
             <h1 class="col-10 mb-5 fg-white">Find the gadgets that moves you.</h1>
             <p class="col-11 mb-8 fg-white">Shop the latest Smartphones, Laptops, audio devices and accessories</p>
-            <a href="" class="btn-solid /theme-accent" type="button">Start shopping</a>
+            <a href="" class="btn-solid /theme-accent" type="button" id="shoppingBtn">Start shopping</a>
           </div>
           <div class="/border p-7">
             <p class="fg-accent fs-xs fw-bold pur">Featured collections</p>
@@ -254,17 +268,68 @@
 
 
       <script type="module">
-        import { getAuth, onAuthStateChanged } from "firebase/auth";
+        import { auth, database } from "./config.js"
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+        import { ref, get } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+        let authBtn = document.getElementById("authBtn");
+        let shoppingBtn = document.getElementById("shoppingBtn");
+        let currentUser = null;
 
-        const auth = getAuth();
         onAuthStateChanged(auth, (user) => {
+
           if (user) {
-            const uid = user.uid;
-            // ...
+            currentUser = user;
+            authBtn.style.display = "none";
+            shoppingBtn.style.display = "inline-block";
+
+            const user_ref = ref(database, "users/" + currentUser.uid);
+
+            get(user_ref)
+            .then((snapshot) => {
+
+            let userData = snapshot.val();
+
+            if (userData) {
+              welcome.style.display = "block"
+              username.innerHTML = userData.fullname;
+            }
+
+        })
+
           } else {
-            // User is signed out
-            // ...
+            currentUser = null;
+            username.innerHTML = "Guest";
+            username.style.color = "white"
+            authBtn.style.display = "block";
+            shoppingBtn.style.display = "none";
           }
+
+        });
+
+
+        shoppingBtn.addEventListener("click", (event) => {
+          event.preventDefault();
+          if (!currentUser) {
+            return;
+          }
+          const user_ref = ref(database, "users/" + currentUser.uid);
+          get(user_ref)
+          .then((snapshot) => {
+            let userData = snapshot.val();
+            console.log(userData);
+            if (userData && userData.is_admin) {
+              window.location.href = "upload.html";
+            } else if (userData) {
+              window.location.href = "userpage.html";
+            } else {
+              alert("User information was not found!");
+            }
+
+          })
+          .catch((error) => {
+            console.error(error);
+          });
+
         });
       </script>
 

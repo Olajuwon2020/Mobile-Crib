@@ -232,7 +232,7 @@
                         
                     </div>
                 </dialog>
-                <button class="btn-outline theme-danger fg-white rounded-pill" id="loginBtn">Logout</button>
+                <button class="btn-outline theme-danger fg-white rounded-pill" id="logOutBtn">Logout</button>
             </div>
         </nav>
     </header>
@@ -284,15 +284,15 @@
         import { auth } from "./config.js"
         import { signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-        logoutBtn.addEventListener("click", () => {
-        signOut(auth).then(() => {
-            // Sign-out successful.
-            window.location.href = "./login.html"
-        }).catch((error) => {
-            // An error happened.
-        });
+        logOutBtn.addEventListener("click", () => {
+            signOut(auth).then(() => {
+                // Sign-out successful.
+                window.location.href = "./login.html"
+            }).catch((error) => {
+                // An error happened.
+            });
 
-    })
+        })
     </script>
 
 
