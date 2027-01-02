@@ -4,7 +4,6 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebas
 import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getDatabase } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 
-
 // Your web app's Firebase configuration
 const firebaseConfig = {
     apiKey: "AIzaSyAAKbh4FNXo__9Xa2vWVv_bmyIYSARXzqo",

@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+</head>
+<body data-bs-theme="light">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+        * {
+            font-family: "Montserrat", sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #29252e;
+        }
+
+        .brand {
+            color: #713db5;
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .profile-wrapper {
+            max-width: 850px;
+            margin: 55px auto;
+            padding: 0 15px;
+        }
+
+        .profile-card {
+            border: 1px solid #eeeeee;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.04);
+        }
+
+        .profile-heading {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .profile-subtitle {
+            color: #89838f;
+            font-size: 14px;
+        }
+
+        .profile-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            margin: auto;
+            border: 3px solid #eee6fa;
+        }
+
+        .change-picture {
+            color: #713db5;
+            border-color: #713db5;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .change-picture:hover {
+            background-color: #713db5;
+            color: white;
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #51465d;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid #e5e0e9;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            border-color: #713db5;
+            box-shadow: 0 0 0 3px rgba(113,61,181,0.10);
+        }
+
+        .form-control[readonly] {
+            background-color: #f8f7f9;
+            color: #77717c;
+        }
+
+        .profile-note {
+            background-color: #f8f5fc;
+            padding: 15px;
+            border-radius: 8px;
+            color: #655a70;
+            font-size: 13px;
+        }
+
+        .update-btn {
+            background-color: #713db5;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .update-btn:hover {
+            background-color: #582b96;
+            color: white;
+        }
+
+
+        @media (max-width: 576px) {
+
+            .profile-wrapper {
+                margin: 25px auto;
+            }
+
+            .profile-card {
+                padding: 22px 17px;
+            }
+
+            .profile-heading {
+                font-size: 23px;
+            }
+
+            .profile-image {
+                width: 100px;
+                height: 100px;
+            }
+
+            .update-btn {
+                width: 100%;
+            }
+
+        }
+
+
+    </style>
+
+
+    <div class="profile-wrapper">
+
+        <div class="profile-card">
+            <div class="mb-4">
+                <h2 class="profile-heading">My Profile</h2>
+                <p class="profile-subtitle">Manage your personal information and account details.</p>
+            </div>
+
+
+            <form id="profileForm">
+                <div class="text-center mb-4">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8Ko1YCURBO1IUZuN6dyMpxrshbMtwhjQr0noR0_0XDg&s=10" id="profilePicture" alt="Profile Picture" class="profile-image">
+                    <div class="mt-3">
+                        <label for="profileImage" class="btn btn-outline-secondary change-picture"><i class="bi bi-camera me-1"></i>Change Profile Picture</label>
+                        <input type="file" id="profileImage" accept="image/jpeg, image/png, image/webp" hidden>
+                    </div>
+                    <small class="text-muted d-block mt-2">
+                        Choose a clear picture of yourself. Maximum size: 2MB.
+                    </small>
+                </div>
+                <hr class="mb-4">
+                
+                <h5 class="section-title">Personal Information</h5>
+                <div class="mb-3">
+                    <label class="form-label" for="fullname">Full Name</label>
+                    <input type="text" id="fullname" class="form-control" placeholder="Enter your full name">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input type="email" id="email" class="form-control" readonly>
+                    <small class="text-muted"> Your registered email address.</small>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label" for="phone">Phone Number</label>
+                    <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number">
+                </div>
+
+                <p id="alertScreen"></p>
+
+                <button type="submit" id="updateProfile" class="update-btn"><i class="bi bi-check-circle me-2"></i>Update Profile</button>
+            </form>
+
+        </div>
+
+    </div>
+
+    <hr class="my-5 col-11 m-auto">
+
+    <div class="mt-4 p-7">
+        <h5 class="section-title">Change Password</h5>
+        <p class="text-muted mb-4">Update your password to keep your account secure.</p>
+
+        <form id="passwordForm" class="border border-2 p-4 rounded-4">
+            <div class="mb-3">
+                <label for="currentPassword" class="form-label">Current Password</label>
+                <input type="password" id="currentPassword" class="form-control" placeholder="Enter your current password" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="newPassword" class="form-label">New Password</label>
+                <input type="password" id="newPassword" class="form-control" placeholder="Enter your new password" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="confirmPassword" class="form-label">Confirm New Password</label>
+                <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm your new password" required>
+            </div>
+
+            <p id="passwordAlert"></p>
+
+            <button type="submit" class="update-btn">Change Password</button>
+
+        </form>
+</div>
+
+
+    <script type="module">
+
+
+        import { auth, database } from "./config.js";
+        import { onAuthStateChanged, EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+        import { ref, get, update } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+        import { validatePassword } from "./validation.js";
+
+        let fullname = document.getElementById("fullname");
+        let email = document.getElementById("email");
+        let phone = document.getElementById("phone");
+        let profileForm = document.getElementById("profileForm");
+        let alertScreen = document.getElementById("alertScreen");
+        let profileImage = document.getElementById("profileImage");
+        let profilePicture = document.getElementById("profilePicture");
+
+        let currentUser = null;
+
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                currentUser = user;
+                let user_ref = ref(database, "users/" + user.uid);
+                get(user_ref)
+                .then((snapshot) => {
+                    let userData = snapshot.val();
+
+                    if (userData) {
+                        fullname.value = userData.fullname || "";
+                        email.value = user.email || "";
+                        phone.value = userData.phonenumber || "";
+
+                        if (userData.profileImage) {
+                            profilePicture.src = userData.profileImage;
+                        }
+
+                    } else {
+                        alertScreen.innerHTML = "User information not found!";
+                    }
+
+                })
+
+                .catch((error) => {
+                    alertScreen.innerHTML = error.message;
+                });
+
+            } else {
+                window.location.href = "login.html";
+            }
+        });
+
+
+        profileImage.addEventListener("change", () => {
+            let selectedImage = profileImage.files[0];
+            if (selectedImage) {
+                if (!["image/jpeg", "image/png", "image/webp"].includes(selectedImage.type)) {
+                    alertScreen.innerHTML = "Please select a JPG, PNG or WEBP image!";
+                    profileImage.value = "";
+                    return;
+                }
+
+                if (selectedImage.size > 1024 * 1024) {
+                    alertScreen.innerHTML = "Your picture must not exceed 2MB!";
+                    profileImage.value = "";
+                    return;
+                }
+
+                let reader = new FileReader();
+                reader.onload = (event) => {
+                    profilePicture.src = event.target.result;
+                };
+                reader.readAsDataURL(selectedImage);
+                alertScreen.innerHTML = "";
+
+            }
+
+        });
+
+
+
+        profileForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            if (!currentUser) {
+                return;
+            }
+            let user_ref = ref(database, "users/" + currentUser.uid);
+            let updatedData = {
+                fullname: fullname.value.trim(),
+                phonenumber: phone.value.trim()
+            };
+
+            let selectedImage = profileImage.files[0];
+            if (selectedImage) {
+
+                let reader = new FileReader();
+
+                reader.onload = (event) => {
+                    let imageData = event.target.result;
+
+                    updatedData.profileImage = imageData;
+                    update(user_ref, updatedData)
+
+                    .then(() => {
+                        alertScreen.innerHTML = "Profile and picture updated successfully!";
+                        profileImage.value = "";
+                    })
+
+                    .catch((error) => {
+                        alertScreen.innerHTML = error.message;
+
+                    });
+
+                };
+
+                reader.onerror = () => {
+                    alertScreen.innerHTML = "Unable to read your picture!";
+                };
+
+                reader.readAsDataURL(selectedImage);
+
+            } else {
+                update(user_ref, updatedData)
+
+                .then(() => {
+                    alertScreen.innerHTML = "Profile updated successfully!";
+                })
+
+                .catch((error) => {
+                    alertScreen.innerHTML = error.message;
+                });
+
+            }
+
+        });
+
+
+    
+        let passwordForm = document.getElementById("passwordForm");
+        let currentPassword = document.getElementById("currentPassword");
+        let newPassword = document.getElementById("newPassword");
+        let confirmPassword = document.getElementById("confirmPassword");
+        let passwordAlert = document.getElementById("passwordAlert");
+
+
+        passwordForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            let user = auth.currentUser;
+
+            if (!user) {
+                passwordAlert.innerHTML = "Please login first!";
+                return;
+            }
+
+            if (newPassword.value !== confirmPassword.value) {
+                passwordAlert.innerHTML = "New passwords do not match!";
+                return;
+            }
+
+            let isValid = validatePassword(newPassword.value, passwordAlert);
+            if (!isValid) {
+                return;
+            }
+
+            let credential = EmailAuthProvider.credential( user.email, currentPassword.value );
+
+            reauthenticateWithCredential(user, credential)
+
+            .then(() => {
+                return updatePassword(user, newPassword.value);
+            })
+
+            .then(() => {
+                passwordAlert.innerHTML = "Password changed successfully!";
+                passwordForm.reset();
+            })
+
+            .catch((error) => {
+                if (error.code === "auth/invalid-credential" || error.code === "auth/wrong-password") {
+                    passwordAlert.innerHTML = "Your current password is incorrect!";
+                } else {
+                    passwordAlert.innerHTML = error.message;
+                }
+
+            });
+
+        });
+
+
+    </script>
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+</body>
+</html>
